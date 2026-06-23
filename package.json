@@ -1,0 +1,40 @@
+{
+  "name": "webbroom",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "WebBroom — 100% local-first universal AdBlocker, all-platform Social Feed Cleaner, and optional AI Slop Remover.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hashirsajid58200p/webbroom.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox --mv3",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox --mv3",
+    "postinstall": "wxt prepare",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@wxt-dev/module-react": "^1.1.3",
+    "happy-dom": "^17.4.6",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2",
+    "wxt": "^0.20.6"
+  }
+}
