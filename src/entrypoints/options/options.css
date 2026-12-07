@@ -63,27 +63,36 @@
 }
 
 .rail-tip-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 8px 11px;
+  padding: 6px 11px 6px 8px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #FF424D;
+  color: #FFFFFF;
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: filter 140ms ease, transform 120ms ease;
 }
 
 .rail-tip-link:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
+  filter: brightness(1.07);
 }
 
-.rail-tip-icon {
-  color: #FF424D;
+.rail-tip-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-tip-mascot {
+  display: block;
+  width: 30px;
+  height: 28px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -113,17 +122,27 @@
   width: 28px;
   height: 28px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
   text-decoration: none;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: filter 140ms ease, transform 120ms ease;
 }
 
 .rail-social-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  color: var(--text-primary);
+  filter: brightness(1.14);
+}
+
+.rail-social-x {
+  background: #000000;
+}
+
+.rail-social-discord {
+  background: #5865F2;
+  border-color: transparent;
+}
+
+.rail-social-github {
+  background: #24292F;
 }
 
 .rail-tab {

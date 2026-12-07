@@ -263,8 +263,17 @@ export function App() {
               rel="noopener noreferrer"
               className="rail-tip-link"
             >
-              <PatreonIcon size={13} className="rail-tip-icon" />
-              <span>Tip me on Patreon</span>
+              <span className="rail-tip-left">
+                <img
+                  src="/icons/mascot-tip.png"
+                  alt=""
+                  width={30}
+                  height={28}
+                  className="rail-tip-mascot"
+                />
+                <span>Tip me</span>
+              </span>
+              <PatreonIcon size={13} />
             </a>
             <div className="rail-follow-block">
               <span className="rail-follow-label">Follow for more</span>
@@ -273,7 +282,7 @@ export function App() {
                   href={SUPPORT_LINKS.x}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rail-social-btn"
+                  className="rail-social-btn rail-social-x"
                   aria-label="Follow on X"
                   title="X (@hs58200p)"
                 >
@@ -283,7 +292,7 @@ export function App() {
                   href={SUPPORT_LINKS.discord}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rail-social-btn"
+                  className="rail-social-btn rail-social-discord"
                   aria-label="Connect on Discord"
                   title="Discord"
                 >
@@ -293,7 +302,7 @@ export function App() {
                   href={SUPPORT_LINKS.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rail-social-btn"
+                  className="rail-social-btn rail-social-github"
                   aria-label="Follow on GitHub"
                   title="GitHub"
                 >

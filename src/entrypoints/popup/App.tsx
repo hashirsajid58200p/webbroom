@@ -807,10 +807,19 @@ export function App() {
           data-testid="link-patreon"
         >
           <span className="tip-link-left">
-            <PatreonIcon size={13} className="tip-link-icon" />
+            <img
+              src="/icons/mascot-tip.png"
+              alt=""
+              width={32}
+              height={30}
+              className="tip-mascot"
+            />
             <span>Tip me</span>
           </span>
-          <span className="tip-link-sub">Patreon</span>
+          <span className="tip-link-brand">
+            <PatreonIcon size={13} />
+            <span>Patreon</span>
+          </span>
         </a>
 
         <div className="follow-row">
@@ -820,7 +829,7 @@ export function App() {
               href={SUPPORT_LINKS.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-icon-link"
+              className="social-icon-link social-x"
               aria-label="Follow on X"
               title="X (@hs58200p)"
               data-testid="link-x"
@@ -831,7 +840,7 @@ export function App() {
               href={SUPPORT_LINKS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-icon-link"
+              className="social-icon-link social-discord"
               aria-label="Connect on Discord"
               title="Discord"
               data-testid="link-discord"
@@ -842,7 +851,7 @@ export function App() {
               href={SUPPORT_LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-icon-link"
+              className="social-icon-link social-github"
               aria-label="Follow on GitHub"
               title="GitHub"
               data-testid="link-github"
