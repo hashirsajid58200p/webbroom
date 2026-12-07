@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/icons/icon-128.png" width="88" height="88" alt="WebBroom logo" />
+  <img src="./assets/icons/icon-256.png" width="96" height="96" alt="WebBroom logo" />
 </p>
 
 <h1 align="center">WebBroom</h1>
