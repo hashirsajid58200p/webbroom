@@ -29,7 +29,6 @@ import {
   FlaskIcon,
   GitHubIcon,
   ListFilterIcon,
-  PatreonIcon,
   ShieldBanIcon,
   ShieldIcon,
   SlidersIcon,
@@ -261,19 +260,16 @@ export function App() {
               href={SUPPORT_LINKS.patreon}
               target="_blank"
               rel="noopener noreferrer"
-              className="rail-tip-link"
+              className="rail-tip-banner"
+              aria-label="Tip me — Support on Patreon"
             >
-              <span className="rail-tip-left">
-                <img
-                  src="/icons/mascot-tip.png"
-                  alt=""
-                  width={30}
-                  height={28}
-                  className="rail-tip-mascot"
-                />
-                <span>Tip me</span>
-              </span>
-              <PatreonIcon size={13} />
+              <img
+                src="/icons/tip-patreon-banner.png"
+                alt="Tip me — Support on Patreon"
+                width={624}
+                height={208}
+                className="rail-tip-banner-img"
+              />
             </a>
             <div className="rail-follow-block">
               <span className="rail-follow-label">Follow for more</span>
@@ -317,9 +313,18 @@ export function App() {
           {/* TAB 1: AD & REDIRECT SHIELD */}
           {activeTab === 'shield' ? (
             <>
-              <div className="section-header">
-                <h2>Universal Ad &amp; Redirect Shield</h2>
-                <p>Blocks ads, popups, and trackers on every website</p>
+              <div className="section-header section-header-mascot">
+                <img
+                  src="/icons/mascot-sweep.png"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="section-mascot"
+                />
+                <div className="section-header-text">
+                  <h2>Universal Ad &amp; Redirect Shield</h2>
+                  <p>Blocks ads, popups, and trackers on every website</p>
+                </div>
               </div>
 
               {incognitoAllowed === false ? (
@@ -615,9 +620,18 @@ export function App() {
           {/* TAB 3: OPTIONAL AI SLOP REMOVER */}
           {activeTab === 'sensitivity' ? (
             <>
-              <div className="section-header">
-                <h2>AI Slop Remover (Optional)</h2>
-                <p>Filter out low-effort AI posts, clickbait, and bot replies. Off by default</p>
+              <div className="section-header section-header-mascot">
+                <img
+                  src="/icons/mascot-detective.png"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="section-mascot"
+                />
+                <div className="section-header-text">
+                  <h2>AI Slop Remover (Optional)</h2>
+                  <p>Filter out low-effort AI posts, clickbait, and bot replies. Off by default</p>
+                </div>
               </div>
 
               <section className="options-card">
@@ -845,9 +859,18 @@ export function App() {
           {/* TAB 4: LISTS & ALLOWLISTS */}
           {activeTab === 'lists' ? (
             <>
-              <div className="section-header">
-                <h2>Blocklists &amp; Allowlists</h2>
-                <p>Block specific sites, channels, or keywords, or keep trusted ones visible</p>
+              <div className="section-header section-header-mascot">
+                <img
+                  src="/icons/mascot-shield.png"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="section-mascot"
+                />
+                <div className="section-header-text">
+                  <h2>Blocklists &amp; Allowlists</h2>
+                  <p>Block specific sites, channels, or keywords, or keep trusted ones visible</p>
+                </div>
               </div>
 
               <section className="options-card">
@@ -1158,9 +1181,18 @@ export function App() {
           {/* TAB 5: SLOP TESTER */}
           {activeTab === 'tester' ? (
             <>
-              <div className="section-header">
-                <h2>Local AI Slop Scorer Sandbox</h2>
-                <p>Paste any post or comment to see why it gets flagged</p>
+              <div className="section-header section-header-mascot">
+                <img
+                  src="/icons/mascot-detective.png"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="section-mascot"
+                />
+                <div className="section-header-text">
+                  <h2>Local AI Slop Scorer Sandbox</h2>
+                  <p>Paste any post or comment to see why it gets flagged</p>
+                </div>
               </div>
 
               <section className="options-card">
@@ -1269,9 +1301,18 @@ export function App() {
           {/* TAB 6: BACKUP & STATS */}
           {activeTab === 'backup' ? (
             <>
-              <div className="section-header">
-                <h2>Backup &amp; Statistics</h2>
-                <p>Export your settings, import a backup, or reset counts</p>
+              <div className="section-header section-header-mascot">
+                <img
+                  src="/icons/mascot-shield.png"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="section-mascot"
+                />
+                <div className="section-header-text">
+                  <h2>Backup &amp; Statistics</h2>
+                  <p>Export your settings, import a backup, or reset counts</p>
+                </div>
               </div>
 
               <section className="options-card">

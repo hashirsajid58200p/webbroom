@@ -23,7 +23,6 @@ import {
   DiscordIcon,
   GitHubIcon,
   GlobeIcon,
-  PatreonIcon,
   PauseIcon,
   PlatformIcon,
   PlayIcon,
@@ -304,7 +303,16 @@ export function App() {
 
       {paused ? (
         <div className="pause-notice" role="status">
-          <span>{remainingMinutes ? `Paused for ${remainingMinutes}m` : 'Paused'}</span>
+          <span className="pause-notice-left">
+            <img
+              src="/icons/mascot-sleeping.png"
+              alt=""
+              width={32}
+              height={32}
+              className="pause-mascot"
+            />
+            <span>{remainingMinutes ? `Paused for ${remainingMinutes}m` : 'Paused'}</span>
+          </span>
         </div>
       ) : null}
 
@@ -372,7 +380,16 @@ export function App() {
         </button>
 
         <span className="active-site-status" data-testid="session-count">
-          {statusText}
+          {!paused && !isCurrentSiteEnabled ? (
+            <img
+              src="/icons/mascot-sleeping.png"
+              alt=""
+              width={22}
+              height={22}
+              className="status-mascot"
+            />
+          ) : null}
+          <span>{statusText}</span>
         </span>
       </section>
 
@@ -803,23 +820,17 @@ export function App() {
           href={SUPPORT_LINKS.patreon}
           target="_blank"
           rel="noopener noreferrer"
-          className="tip-link"
+          className="tip-banner-link"
+          aria-label="Tip me — Support on Patreon"
           data-testid="link-patreon"
         >
-          <span className="tip-link-left">
-            <img
-              src="/icons/mascot-tip.png"
-              alt=""
-              width={32}
-              height={30}
-              className="tip-mascot"
-            />
-            <span>Tip me</span>
-          </span>
-          <span className="tip-link-brand">
-            <PatreonIcon size={13} />
-            <span>Patreon</span>
-          </span>
+          <img
+            src="/icons/tip-patreon-banner.png"
+            alt="Tip me — Support on Patreon"
+            width={624}
+            height={208}
+            className="tip-banner-img"
+          />
         </a>
 
         <div className="follow-row">
