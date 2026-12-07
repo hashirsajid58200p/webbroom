@@ -265,7 +265,7 @@ export function App() {
     <div className="popup-shell">
       <header className="popup-header">
         <div className="popup-brand">
-          <BrandMark size={20} />
+          <BrandMark size={22} />
           <h1>WebBroom</h1>
         </div>
         <div className="popup-header-actions">
