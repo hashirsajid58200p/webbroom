@@ -828,7 +828,7 @@ export function App() {
             src="/icons/tip-patreon-banner.png"
             alt="Tip me — Support on Patreon"
             width={624}
-            height={208}
+            height={130}
             className="tip-banner-img"
           />
         </a>

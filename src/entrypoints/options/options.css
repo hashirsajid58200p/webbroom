@@ -65,7 +65,7 @@
 .rail-tip-banner {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 1;
+  aspect-ratio: 3.6 / 1;
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: #F74952;
@@ -407,7 +407,7 @@
 .platforms-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }

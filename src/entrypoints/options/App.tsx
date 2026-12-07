@@ -267,7 +267,7 @@ export function App() {
                 src="/icons/tip-patreon-banner.png"
                 alt="Tip me — Support on Patreon"
                 width={624}
-                height={208}
+                height={130}
                 className="rail-tip-banner-img"
               />
             </a>
@@ -861,7 +861,7 @@ export function App() {
             <>
               <div className="section-header section-header-mascot">
                 <img
-                  src="/icons/mascot-shield.png"
+                  src="/icons/mascot-blocklist.png"
                   alt=""
                   width={56}
                   height={56}

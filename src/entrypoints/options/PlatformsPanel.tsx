@@ -861,9 +861,18 @@ export function PlatformsPanel({ settings, onPersist }: PlatformsPanelProps) {
   return (
     <>
       <div className="platforms-header">
-        <div className="section-header">
-          <h2>Platforms</h2>
-          <p>Choose which sites to clean up</p>
+        <div className="section-header section-header-mascot">
+          <img
+            src="/icons/mascot-platforms.png"
+            alt=""
+            width={56}
+            height={56}
+            className="section-mascot"
+          />
+          <div className="section-header-text">
+            <h2>Platforms</h2>
+            <p>Choose which sites to clean up</p>
+          </div>
         </div>
         <input
           type="search"
