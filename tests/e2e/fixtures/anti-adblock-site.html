@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" style="overflow: hidden;">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anti-Adblock News Portal Demo</title>
+  </head>
+  <body style="overflow: hidden;">
+    <!-- Empty bait element: must stay display !== none so site bait checks pass -->
+    <div id="empty-ad-bait" class="ad-banner" style="height: 10px;">&nbsp;</div>
+
+    <main id="article-content" style="filter: blur(8px); pointer-events: none;">
+      <h1>Full Article Content</h1>
+      <p id="bait-status">checking...</p>
+      <p id="show-ads-status">checking...</p>
+      <p id="xhr-status">checking...</p>
+      <p id="img-bait-status">checking...</p>
+      <p id="stealth-fingerprint">checking...</p>
+      <p id="can-run-ads"></p>
+
+      <!-- First-party IAB 300x250 sidebar ad & 728x90 under-player banner -->
+      <div id="fp-sidebar-wrap">
+        <iframe id="fp-sidebar-ad" width="300" height="250" srcdoc="<div>Sidebar Promo</div>"></iframe>
+      </div>
+      <div id="fp-under-wrap">
+        <iframe id="fp-under-ad" width="728" height="90" srcdoc="<div>Under Player Banner</div>"></iframe>
+      </div>
+    </main>
+
+    <!-- FundingChoices text wall -->
+    <div id="fc-wall" class="fc-ab-root" style="position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.85);">
+      <div>It looks like you're using an ad blocker. Please allow ads on this site.</div>
+    </div>
+
+    <!-- Image-only DISABLE ADBLOCK modal + backdrop-filter blur sibling overlay -->
+    <div id="overlay" style="position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1000;"></div>
+    <div id="adblocker-popup" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000;">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Ad Blocker Detected" />
+    </div>
+
+    <div id="fetch-wall" style="display: none; position: fixed; inset: 0; z-index: 99999;">
+      AdBlock Detected via Fetch!
+    </div>
+
+    <script>
+      document.getElementById('can-run-ads').textContent = String(
+        window.canRunAds === true &&
+          window.adblock === false &&
+          window.hasAdblock === false &&
+          window.google_ad_block === false,
+      );
+
+      const fetchLooksNative = window.fetch.toString().includes('[native code]');
+      const openLooksNative = window.open.toString().includes('[native code]');
+      const probeFrame = document.createElement('iframe');
+      probeFrame.style.display = 'none';
+      document.body.appendChild(probeFrame);
+      const crossRealmFetchNative = probeFrame.contentWindow.Function.prototype.toString
+        .call(window.fetch)
+        .includes('[native code]');
+      probeFrame.remove();
+      const hasWindowTrace = Object.getOwnPropertyNames(window).some((k) =>
+        /webbroom/i.test(k),
+      );
+      document.getElementById('stealth-fingerprint').textContent =
+        fetchLooksNative && openLooksNative && crossRealmFetchNative && !hasWindowTrace
+          ? 'clean'
+          : 'detected';
+
+      const testImg = new Image();
+      testImg.onload = () => {
+        document.getElementById('img-bait-status').textContent =
+          testImg.width >= 2 ? 'passed' : 'too-small';
+      };
+      testImg.onerror = () => {
+        document.getElementById('img-bait-status').textContent = 'blocked';
+      };
+      testImg.src = 'https://googleads.g.doubleclick.net/favicon.ico?' + Date.now();
+
+      fetch('https://pagead2.googlesyndication.com/pagead/show_ads.js', {
+        method: 'HEAD',
+        mode: 'no-cors',
+      })
+        .then((res) => {
+          document.getElementById('show-ads-status').textContent = res.ok ? 'passed' : 'blocked';
+        })
+        .catch(() => {
+          document.getElementById('show-ads-status').textContent = 'blocked';
+        });
+
+      fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')
+        .then((res) => {
+          document.getElementById('bait-status').textContent = res.ok ? 'passed' : 'blocked';
+        })
+        .catch(() => {
+          document.getElementById('bait-status').textContent = 'blocked';
+          document.getElementById('fetch-wall').style.display = 'block';
+        });
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'https://news-portal-demo.example/ads.js', true);
+      xhr.onload = () => {
+        document.getElementById('xhr-status').textContent = xhr.status === 200 ? 'passed' : 'blocked';
+      };
+      xhr.onerror = () => {
+        document.getElementById('xhr-status').textContent = 'blocked';
+      };
+      xhr.send();
+    </script>
+  </body>
+</html>

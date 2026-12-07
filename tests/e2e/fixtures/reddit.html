@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reddit Fixture</title>
+  </head>
+  <body>
+    <main id="reddit-feed">
+      <shreddit-ad-post id="sh-ad-1">
+        <span>Promoted</span>
+        <p>Try our AI enterprise platform today</p>
+      </shreddit-ad-post>
+
+      <shreddit-post
+        id="sh-slop-post"
+        author="growth_bot"
+        post-title="In today's fast-paced world, let's delve into why AI is a game-changer"
+      >
+        <div slot="text-body">
+          Here's why:
+          1. **Speed:** Unlock the power of instant workflows.
+          2. **Scale:** Revolutionize the way teams collaborate.
+          3. **Resilience:** It's important to note this stands as a testament to progress.
+          In conclusion, whether you're a beginner or an expert, read that again.
+        </div>
+      </shreddit-post>
+
+      <shreddit-post
+        id="sh-clean-post"
+        author="kernel_dev"
+        post-title="Debugging a memory leak in our Rust Tokio worker"
+      >
+        <div slot="text-body">
+          Spent two hours profiling with heaptrack and found an unbounded channel in src/core/worker.rs.
+          Check https://github.com/tokio-rs/tokio/issues/5512 for the exact trace.
+        </div>
+      </shreddit-post>
+
+      <section id="comments">
+        <shreddit-comment id="sh-bot-comment" author="karma_farmer">
+          <div slot="comment">Came here to say this!! 💯</div>
+        </shreddit-comment>
+
+        <shreddit-comment id="sh-clean-comment" author="real_engineer">
+          <div slot="comment">
+            Switching to a bounded mpsc channel with backpressure fixed our RSS spike immediately.
+          </div>
+        </shreddit-comment>
+      </section>
+
+      <section id="old-reddit-compat">
+        <div id="old-ad" class="thing promoted promotedlink">
+          <a class="title" href="https://ads.reddit.com">Sponsored SaaS</a>
+        </div>
+        <div id="old-slop-post" class="thing link">
+          <a class="author">hustle_ai</a>
+          <a class="title" href="/r/test/1">Unpopular opinion: Stop scrolling and delve into this rich tapestry</a>
+          <div class="usertext-body">
+            <div class="md">
+              In today's fast-paced world, let's break it down. Unlock the power of automation — it's not just faster — it's a game-changer — stands as a testament to focus.
+            </div>
+          </div>
+        </div>
+        <div id="old-bot-comment" class="thing comment">
+          <div class="entry">
+            <a class="author">echo_bot</a>
+            <div class="usertext-body"><div class="md">This.</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stream Portal Demo</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0b0b0f;
+        color: #f4f4f5;
+        font-family: sans-serif;
+        overflow: hidden;
+      }
+      #player-wrap {
+        position: relative;
+        width: 640px;
+        height: 360px;
+        margin: 24px;
+      }
+      #stream-player {
+        width: 640px;
+        height: 360px;
+        background: #18181c;
+        display: block;
+      }
+      #invisible-trap {
+        position: absolute;
+        inset: 0;
+        z-index: 9999;
+        opacity: 0;
+        background: transparent;
+      }
+      #sticky-bottom-ad {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 90px;
+        z-index: 800;
+        background: #222;
+      }
+      #anti-adblock-wall {
+        position: fixed;
+        inset: 0;
+        z-index: 5000;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="episode-title">Episode 12 — Subbed HD</h1>
+
+    <ins id="top-adsense" class="adsbygoogle" style="display:block;width:728px;height:90px">AdSense Banner</ins>
+
+    <iframe id="adsterra-frame" src="https://highperformanceformat.com/ad-banner.html" width="300" height="250"></iframe>
+
+    <div id="player-wrap" class="video-player">
+      <video id="stream-player" controls></video>
+      <input id="video-timeline" type="range" min="0" max="100" value="20" class="timeline-slider" />
+      <div id="invisible-trap"></div>
+    </div>
+
+    <div id="sticky-bottom-ad" class="sticky-ad">Betting Promo Banner</div>
+
+    <!-- Obfuscated fixed bottom betting banner (no "ad" in id/class) -->
+    <div id="x9k-bar" class="bot-strip-77" style="position:fixed;bottom:0;left:0;right:0;height:86px;z-index:9999;background:#1a364d;display:flex;align-items:center;justify-content:space-between;padding:0 16px;">
+      <span>#AD</span>
+      <a href="https://stake.bet/promo?ref=portal" target="_blank">
+        <span>STAKE'S DAILY RACES $100,000</span>
+        <button type="button">Register</button>
+      </a>
+      <span>*T&amp;Cs Apply. Gamble Responsibly 18+</span>
+    </div>
+
+    <div id="anti-adblock-wall" role="dialog">
+      <div>
+        <h2>AdBlocker Detected!</h2>
+        <p>Please disable your ad blocker to continue watching this video.</p>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('stream-player').addEventListener('click', () => {
+        window.open('https://popads.net/click-hijack?id=999', '_blank');
+      });
+
+      // Video timeline seek clickunder using fresh blank iframe escape
+      document.getElementById('video-timeline').addEventListener('mouseup', () => {
+        const f = document.createElement('iframe');
+        f.style.display = 'none';
+        document.body.appendChild(f);
+        f.contentWindow.open('https://1xlite-368592.top/en?tag=timeline_clickunder', '_blank');
+        f.remove();
+        Window.prototype.open.call(window, 'https://popads.net/timeline', '_blank');
+      });
+    </script>
+  </body>
+</html>

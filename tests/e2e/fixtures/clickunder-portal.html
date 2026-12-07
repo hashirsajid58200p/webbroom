@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Media Portal Home</title>
+  </head>
+  <body>
+    <h1>Media Portal</h1>
+
+    <!-- Real card link -->
+    <a id="featured-card" href="https://catalog.example.test/?genre=action" target="_blank">
+      Action &amp; Adventure
+    </a>
+
+    <!-- Second card testing mousedown href-swap clickunder -->
+    <a id="swap-card" href="https://catalog.example.test/?genre=sci-fi" target="_blank">
+      Sci-Fi Collection
+    </a>
+
+    <script>
+      const CLICKUNDER_URL =
+        'https://1xlite-368592.top/en?tag=d_34142m_16303c_registration_clickunder';
+
+      // Attack 1 + 2 + 3 on 1st click of featured-card:
+      // Prevents real navigation and attempts connected <a>.click(), window.open(), and hidden <form>.submit()
+      let firstClick = true;
+      document.addEventListener('click', (event) => {
+        const card = event.target.closest('#featured-card');
+        if (!card || !firstClick) return;
+        firstClick = false;
+        event.preventDefault();
+
+        // Connected temporary anchor clickunder
+        const temp = document.createElement('a');
+        temp.href = CLICKUNDER_URL;
+        temp.target = '_blank';
+        document.body.appendChild(temp);
+        temp.click();
+        temp.remove();
+
+        // Direct window.open clickunder
+        window.open(CLICKUNDER_URL, '_blank');
+
+        // Fresh blank iframe escape (stealing iframe.contentWindow.open)
+        const blankFrame = document.createElement('iframe');
+        blankFrame.style.display = 'none';
+        document.body.appendChild(blankFrame);
+        blankFrame.contentWindow.open(CLICKUNDER_URL, '_blank');
+        blankFrame.remove();
+
+        // Window.prototype.open escape
+        Window.prototype.open.call(window, CLICKUNDER_URL, '_blank');
+
+        // Hidden form-submit popunder
+        const form = document.createElement('form');
+        form.action = CLICKUNDER_URL;
+        form.target = '_blank';
+        form.method = 'GET';
+        document.body.appendChild(form);
+        form.submit();
+        form.remove();
+      });
+
+      // Attack 4: mousedown href swap right before click
+      document.getElementById('swap-card').addEventListener('mousedown', (event) => {
+        event.currentTarget.href = CLICKUNDER_URL;
+      });
+    </script>
+  </body>
+</html>

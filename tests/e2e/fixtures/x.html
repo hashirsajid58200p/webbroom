@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>X Timeline Fixture</title>
+  </head>
+  <body>
+    <main id="timeline">
+      <div id="cell-ad" data-testid="cellInnerDiv">
+        <article id="tweet-ad" data-testid="tweet">
+          <div data-testid="User-Name"><a href="/sponsor">@sponsor_co</a></div>
+          <span>Ad</span>
+          <div data-testid="tweetText">Scale your ad spend with one click today.</div>
+        </article>
+      </div>
+
+      <div id="cell-slop" data-testid="cellInnerDiv">
+        <article id="tweet-slop" data-testid="tweet">
+          <div data-testid="User-Name"><a href="/slop_guru">@slop_guru</a></div>
+          <a href="/slop_guru/status/1001">2h</a>
+          <div data-testid="tweetText">
+Stop scrolling. Most people don't realize how to 10x productivity.
+Thread 🧵 1/12
+
+🚀 Build automated systems
+✨ Unlock the power of daily habits
+💡 Revolutionize the way you work
+📌 Bookmark this thread now
+
+Comment "SYSTEM" and I'll send you the playbook. Agree? 👇
+          </div>
+        </article>
+      </div>
+
+      <div id="cell-clean" data-testid="cellInnerDiv">
+        <article id="tweet-clean" data-testid="tweet">
+          <div data-testid="User-Name"><a href="/real_builder">@real_builder</a></div>
+          <a href="/real_builder/status/1002">1h</a>
+          <div data-testid="tweetText">
+            Shipped v2.4 of our SQLite WAL backup script today. Cut restore time from 4 minutes to 19 seconds by streaming compressed pages directly.
+          </div>
+        </article>
+      </div>
+
+      <div id="cell-reply-bot" data-testid="cellInnerDiv">
+        <article id="tweet-reply-bot" data-testid="tweet">
+          <div>Replying to @real_builder</div>
+          <div data-testid="User-Name"><a href="/reply_bot">@reply_bot</a></div>
+          <a href="/reply_bot/status/1003">30m</a>
+          <div data-testid="tweetText">Great post, thanks for sharing! 🚀</div>
+        </article>
+      </div>
+    </main>
+
+    <aside aria-label="Who to follow" id="sidebar-wtf">
+      <h2>Who to follow</h2>
+    </aside>
+    <div aria-label="Timeline: Trending now" id="sidebar-trending">
+      <h2>What's happening</h2>
+    </div>
+  </body>
+</html>

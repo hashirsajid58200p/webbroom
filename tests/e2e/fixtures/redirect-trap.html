@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirect Trap Fixture</title>
+    <style>
+      body {
+        margin: 0;
+        background: #111;
+        color: #eee;
+        font-family: sans-serif;
+      }
+      #player-wrap {
+        position: relative;
+        width: 640px;
+        height: 360px;
+        margin: 24px;
+      }
+      #main-video {
+        width: 640px;
+        height: 360px;
+        background: #222;
+        display: block;
+      }
+      #invisible-trap {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        opacity: 0;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="invisible-trap"></div>
+
+    <div id="player-wrap">
+      <video id="main-video" controls></video>
+    </div>
+
+    <p id="article-text">Click anywhere here to test popunder click-hijack defense.</p>
+
+    <a
+      id="wrapped-link"
+      href="https://l.facebook.com/l.php?u=https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2F&amp;h=test"
+    >
+      Wrapped MDN Link
+    </a>
+
+    <script>
+      document.getElementById('main-video').addEventListener('click', () => {
+        window.open('https://popads.net/click-hijack-spam', '_blank');
+      });
+      document.getElementById('article-text').addEventListener('click', () => {
+        const fake = document.createElement('a');
+        fake.href = 'https://clickadu.com/detached-trap';
+        fake.target = '_blank';
+        fake.click();
+      });
+    </script>
+  </body>
+</html>

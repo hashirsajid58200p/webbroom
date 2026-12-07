@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube Fixture</title>
+  </head>
+  <body>
+    <nav id="guide">
+      <ytd-guide-entry-renderer id="nav-home">
+        <a title="Home" href="/">Home</a>
+      </ytd-guide-entry-renderer>
+      <ytd-guide-entry-renderer id="nav-shorts">
+        <a title="Shorts" href="/shorts">Shorts</a>
+      </ytd-guide-entry-renderer>
+    </nav>
+
+    <main id="primary">
+      <ytd-reel-shelf-renderer id="shorts-shelf">
+        <h2 id="title">Shorts</h2>
+        <a href="/shorts/abc123XYZ99">Quick Short</a>
+      </ytd-reel-shelf-renderer>
+
+      <ytd-rich-section-renderer id="playables-shelf">
+        <h2 id="title">Playables</h2>
+        <a href="/playables/game1">Play now</a>
+      </ytd-rich-section-renderer>
+
+      <ytd-radio-renderer id="mix-card">
+        <a id="video-title" href="/watch?v=mix123&amp;start_radio=1">Mix - Ambient Coding</a>
+      </ytd-radio-renderer>
+
+      <ytd-rich-item-renderer id="card-watched">
+        <a href="/watch?v=watched01">
+          <ytd-thumbnail-overlay-resume-playback-renderer>
+            <div id="progress" style="width: 92%"></div>
+          </ytd-thumbnail-overlay-resume-playback-renderer>
+        </a>
+        <a id="video-title" href="/watch?v=watched01">Deep dive into Linux epoll</a>
+        <ytd-channel-name><a href="/@systems">Systems Craft</a></ytd-channel-name>
+      </ytd-rich-item-renderer>
+
+      <ytd-rich-item-renderer id="card-clickbait">
+        <a id="video-title" href="/watch?v=bait01">YOU WON'T BELIEVE THIS INSANE TRICK!!!</a>
+        <ytd-channel-name><a href="/@clickbaitfactory">Clickbait Factory</a></ytd-channel-name>
+      </ytd-rich-item-renderer>
+
+      <ytd-rich-item-renderer id="card-clean">
+        <a id="video-title" href="/watch?v=clean01">Building a lock-free ring buffer in Rust</a>
+        <ytd-channel-name><a href="/@systemscraft">Systems Craft</a></ytd-channel-name>
+      </ytd-rich-item-renderer>
+    </main>
+  </body>
+</html>
